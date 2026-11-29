@@ -75,7 +75,7 @@ class CoreApiPetitionsController extends CoreApiController {
     $coperson_alias_mapping = array(
       "enrollee" => "EnrolleePrimaryName",
       "petitioner" => "PetitionerPrimaryName",
-      "sponsor'"=> "SponsorPrimaryName",
+      "sponsor"=> "SponsorPrimaryName",
       "approver" => "ApproverPrimaryName",
     );
 
