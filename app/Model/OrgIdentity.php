@@ -447,6 +447,33 @@ class OrgIdentity extends AppModel {
   }
 
   /**
+   * Return number of pages. By default CAKEPHP takes into account
+   * only 'conditions' and ignores 'fields'. As a result DISTINCT is
+   * not part of the count query
+   *
+   * @since  COmanage Registry v4.4.1
+   * @param array $conditions    Where clause conditions
+   * @param integer $recursive
+   * @param array $extra
+   * @return int                 Number of results
+   */
+  public function paginateCount($conditions, $recursive, $extra) {
+    $fields = $this->getPaginateFields();
+    $args = compact('conditions', 'fields');
+    if ($recursive != $this->recursive) {
+      $args['recursive'] = $recursive;
+    }
+    $args = array_merge($args, $extra);
+    // NOTE: According to the documentation:
+    //       Don’t pass fields as an array to find('count').
+    //       You would only need to specify fields for a DISTINCT
+    //       count (since otherwise, the count is always the same,
+    //       dictated by the conditions).
+    $args['fields'] = 'DISTINCT ' . $this->name . '.id';
+    return $this->find('count', $args);
+  }
+
+  /**
    * Determine the Pipeline this OrgIdentity should be processed using, if any.
    * The priority for selecting a Pipeline when multiple are available is the Pipeline
    *  (1) Attached to the Enrollment Flow that created the OrgIdentity

@@ -435,6 +435,8 @@ class CoPetitionsController extends StandardController {
       // CO-2641
       $efArgs = array();
       $efArgs['conditions']['CoEnrollmentFlow.id'] = $enrollmentFlowID;
+      // CO-3041 Don't pull associated models (eg: all CO Petitions attached to this flow)
+      $efArgs['contain'] = false;
       $co_enrollment_flow = $this->CoPetition->CoEnrollmentFlow->find('first', $efArgs);
       $this->set('vv_co_enrollment_flow', $co_enrollment_flow);
       $this->set('vv_co_petition_id', $this->parseCoPetitionId());

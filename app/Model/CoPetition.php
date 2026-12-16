@@ -1577,7 +1577,6 @@ class CoPetition extends AppModel {
                                                  $tccomment);
         }
         catch(Exception $e) {
-          $dbc->rollback();
           throw new RuntimeException(_txt('er.db.save-a', array('CoTermsAndConditions (CoPetition)')));
         }
       }
@@ -2990,7 +2989,6 @@ class CoPetition extends AppModel {
                                              _txt('rs.inv.sent', array($toEmail['mail'])));
     }
     catch(Exception $e) {
-      $dbc->rollback();
       throw new RuntimeException(_txt('er.db.save-a', array('CoPetitionHistoryRecord')));
     }
     
